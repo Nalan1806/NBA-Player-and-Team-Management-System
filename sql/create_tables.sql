@@ -1,0 +1,41 @@
+CREATE DATABASE nba_management;
+USE nba_management;
+
+CREATE TABLE TEAM (
+  TeamID INT PRIMARY KEY,
+  TeamName VARCHAR(50),
+  City VARCHAR(50),
+  CoachName VARCHAR(50)
+);
+
+CREATE TABLE PLAYER (
+  PlayerID INT PRIMARY KEY,
+  Name VARCHAR(50),
+  Age INT,
+  Position VARCHAR(20),
+  Salary DECIMAL(10,2),
+  TeamID INT,
+  FOREIGN KEY (TeamID) REFERENCES TEAM(TeamID)
+);
+
+CREATE TABLE MATCH (
+  MatchID INT PRIMARY KEY,
+  Team1ID INT,
+  Team2ID INT,
+  MatchDate DATE,
+  Venue VARCHAR(50),
+  Result VARCHAR(20),
+  FOREIGN KEY (Team1ID) REFERENCES TEAM(TeamID),
+  FOREIGN KEY (Team2ID) REFERENCES TEAM(TeamID)
+);
+
+CREATE TABLE PERFORMANCE (
+  PerformanceID INT PRIMARY KEY,
+  PlayerID INT,
+  MatchID INT,
+  Points INT,
+  Assists INT,
+  Rebounds INT,
+  FOREIGN KEY (PlayerID) REFERENCES PLAYER(PlayerID),
+  FOREIGN KEY (MatchID) REFERENCES MATCH(MatchID)
+);
